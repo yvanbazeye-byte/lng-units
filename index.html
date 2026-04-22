@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oil & LNG Units">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0d12">
+<meta name="color-scheme" content="dark">
+<title>Oil & LNG Units · Converter</title>
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a0d12'/%3E%3Cg fill='none' stroke='%2329B6F6' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M45 65 L125 65 L110 50 M125 65 L110 80'/%3E%3Cpath d='M135 115 L55 115 L70 100 M55 115 L70 130'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0d12;
+  --bg-elevated: #11151d;
+  --bg-card: #151a23;
+  --bg-card-hover: #1a2028;
+  --border: #222834;
+  --border-strong: #39414f;
+  --text: #E8E9ED;
+  --text-dim: #8B93A3;
+  --text-muted: #5B6370;
+  --accent: #29B6F6;
+  --accent-2: #81D4FA;
+  --accent-dim: #0288D1;
+  --accent-soft: rgba(41, 182, 246, 0.10);
+  --accent-strong: rgba(41, 182, 246, 0.22);
+  --teal: #5EEAD4;
+  --teal-soft: rgba(94, 234, 212, 0.10);
+  --red: #F87171;
+  --green: #4ADE80;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Fraunces', Georgia, serif;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overscroll-behavior-y: contain; }
+body { font-size: 15px; line-height: 1.5; letter-spacing: -0.003em; }
+button, input, select { font-family: inherit; color: inherit; border: none; background: none; font-size: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+input { -webkit-appearance: none; appearance: none; }
+::-webkit-scrollbar { width: 0; height: 0; }
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 0px) 0 var(--safe-bot);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(41, 182, 246, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(94, 234, 212, 0.04) 0%, transparent 60%),
+    var(--bg);
+}
+
+/* Header */
+.app-header {
+  padding: 22px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(41, 182, 246, 0.15) 0%, rgba(41, 182, 246, 0.03) 100%);
+  border: 1px solid var(--accent-strong);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.brand-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.title-main {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.title-main em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+.title-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+.header-meta strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  letter-spacing: -0.005em;
+  position: relative;
+}
+.tab:active { transform: scale(0.97); }
+.tab.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+/* Main */
+main {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.panel { display: none; flex-direction: column; gap: 16px; animation: fadeIn 0.25s ease; }
+.panel.active { display: flex; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  padding-left: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  width: 3px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Search */
+.search { position: relative; }
+.search input {
+  width: 100%;
+  padding: 14px 14px 14px 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  color: var(--text);
+  transition: border 0.2s;
+}
+.search input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.search::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238B93A3' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Shortcut chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.chip:active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(0.96);
+}
+.chip .arrow { color: var(--text-muted); margin: 0 2px; }
+.chip:active .arrow { color: var(--accent); }
+
+/* Converter card */
+.converter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.converter-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(41, 182, 246, 0.3) 0%, transparent 30%, transparent 70%, rgba(94, 234, 212, 0.15) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.category-picker {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.category-picker label {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  display: block;
+  margin-bottom: 4px;
+}
+.category-picker select {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 24px 4px 0;
+  background: transparent;
+  color: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2329B6F6' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+}
+
+.conv-body { padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+.conv-row {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border 0.2s;
+  min-height: 72px;
+}
+.conv-row:focus-within { border-color: var(--accent); }
+.conv-row.output { background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 100%); border-color: var(--accent-strong); }
+
+.conv-value { flex: 1; min-width: 0; }
+.conv-value input, .conv-value .out {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  width: 100%;
+  color: var(--text);
+}
+.conv-value input { padding: 0; }
+.conv-value input:focus { outline: none; }
+.conv-value .out { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.conv-unit select {
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 26px 8px 12px;
+  color: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238B93A3' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+  max-width: 160px;
+}
+
+.conv-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+}
+
+.factor-note {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  padding: 10px 16px 4px;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+}
+.factor-note .factor-val { color: var(--teal); }
+
+/* Reference cards (shared styling) */
+.qr-hero {
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(41, 182, 246, 0.06) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.qr-hero-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.qr-hero-sub {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.qr-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.qr-card:active { background: var(--bg-card-hover); transform: scale(0.99); }
+.qr-card.accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+}
+.qr-card.teal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--teal);
+}
+.qr-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.qr-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.qr-value .unit {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-left: 4px;
+  font-weight: 400;
+}
+.qr-value.xl { font-size: 24px; }
+.qr-value.sm { font-size: 15px; font-weight: 500; font-family: var(--font-sans); letter-spacing: -0.01em; line-height: 1.4; }
+
+.qr-caption {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.4;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  letter-spacing: -0.005em;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.qr-grid .qr-card.span2 { grid-column: span 2; }
+
+/* Export chain diagram */
+.chain {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.005em;
+}
+.chain-node {
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.chain-node.head {
+  border-color: var(--accent-strong);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 100%);
+}
+.chain-node-title {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 13px;
+}
+.chain-node-spec {
+  color: var(--text-dim);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.chain-arrow {
+  align-self: center;
+  color: var(--accent);
+  font-weight: bold;
+  padding: 4px 0;
+  font-size: 14px;
+}
+.chain-branch {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0;
+  padding-left: 14px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.chain-branch::before { content: '├'; color: var(--accent); }
+.chain-branch:last-child::before { content: '└'; }
+
+/* Market */
+.market-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.market-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.market-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.market-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.market-sub {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.freshness {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+.freshness.fresh { background: rgba(74, 222, 128, 0.1); color: var(--green); }
+.freshness.stale { background: rgba(248, 113, 113, 0.1); color: var(--red); }
+.freshness.unknown { background: rgba(139, 147, 163, 0.1); color: var(--text-dim); }
+.freshness::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.brent-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.brent-input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text);
+}
+.brent-input-row input:focus { outline: none; border-color: var(--accent); }
+.btn {
+  padding: 10px 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+.btn:active { transform: scale(0.96); background: var(--accent-strong); }
+.btn.primary { background: var(--accent); color: #001829; border-color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--text-dim); border-color: var(--border); }
+
+.fx-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Glossary */
+.gloss-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gloss-item {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+}
+.gloss-item:last-child { border-bottom: none; }
+.gloss-acr {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  min-width: 80px;
+}
+.gloss-def {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.45;
+  text-align: right;
+}
+
+/* Footer */
+.app-footer {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
+  line-height: 1.6;
+}
+.app-footer strong { color: var(--text-dim); font-weight: 500; }
+
+/* Subtle grain overlay for depth */
+.app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+  z-index: 100;
+}
+
+@media (min-width: 640px) {
+  .qr-grid { grid-template-columns: repeat(3, 1fr); }
+  .fx-grid { grid-template-columns: repeat(3, 1fr); }
+  .conv-value input, .conv-value .out { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 8h14m0 0l-4-4m4 4l-4 4"/>
+          <path d="M20 16H6m0 0l4-4m-4 4l4 4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title-main"><em>Oil</em> & <em>LNG</em> Units</div>
+        <div class="title-sub">Oil &amp; LNG unit converter</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div><strong>v2.1</strong></div>
+      <div id="header-date"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="convert">Convert</button>
+    <button class="tab" data-tab="market">Market</button>
+    <button class="tab" data-tab="glossary">Glossary</button>
+  </nav>
+
+  <main>
+
+    <!-- ═══════════════════════════ CONVERT ═══════════════════════════ -->
+    <section class="panel active" id="panel-convert">
+
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search unit (e.g. MTPA, BOE, bbl)..." autocomplete="off" autocorrect="off" autocapitalize="off">
+      </div>
+
+      <div>
+        <div class="section-title">Quick Shortcuts</div>
+        <div class="chips" id="shortcuts" style="margin-top:10px"></div>
+      </div>
+
+      <div class="converter-card">
+        <div class="category-picker">
+          <label>Category</label>
+          <select id="category"></select>
+        </div>
+        <div class="conv-body">
+          <div class="conv-row">
+            <div class="conv-value">
+              <input type="text" inputmode="decimal" id="in-value" value="1" autocomplete="off">
+            </div>
+            <div class="conv-unit"><select id="from-unit"></select></div>
+          </div>
+          <div class="conv-arrow">↓ CONVERT ↓</div>
+          <div class="conv-row output">
+            <div class="conv-value"><div class="out" id="out-value">–</div></div>
+            <div class="conv-unit"><select id="to-unit"></select></div>
+          </div>
+        </div>
+        <div class="factor-note" id="factor-note"></div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════ MARKET ═══════════════════════════ -->
+    <section class="panel" id="panel-market">
+
+      <div class="market-card">
+        <div class="market-head">
+          <div class="market-name">Brent crude · $/bbl</div>
+          <span class="freshness unknown" id="brent-freshness">manual</span>
+        </div>
+        <div class="market-value" id="brent-display">–</div>
+        <div class="market-sub">
+          <span id="brent-updated">Not set — enter value below</span>
+        </div>
+        <div class="brent-input-row">
+          <input type="text" inputmode="decimal" id="brent-input" placeholder="e.g. 82.45" autocomplete="off">
+          <button class="btn primary" id="brent-save">Save</button>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-top:4px">Update weekly from Reuters / Bloomberg / S&amp;P Platts</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-head">
+          <div class="market-name">LNG · Brent-indexed price</div>
+        </div>
+        <div class="market-value" id="lng-idx-display">–</div>
+        <div class="market-sub">
+          <span id="lng-idx-formula">set Brent + slope to compute</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+          <div>
+            <label style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.08em;text-transform:uppercase">Slope</label>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+              <input type="text" inputmode="decimal" id="lng-slope" placeholder="12" autocomplete="off" style="flex:1;padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:14px;color:var(--text)">
+              <span style="color:var(--text-dim);font-family:var(--font-mono);font-size:12px">%</span>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.08em;text-transform:uppercase">Adder</label>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+              <span style="color:var(--text-dim);font-family:var(--font-mono);font-size:12px">$</span>
+              <input type="text" inputmode="decimal" id="lng-adder" placeholder="0.50" autocomplete="off" style="flex:1;padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:14px;color:var(--text)">
+            </div>
+          </div>
+        </div>
+        <div id="lng-idx-equiv" style="margin-top:10px;padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);line-height:1.6;letter-spacing:-0.005em"></div>
+        <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-top:4px">LNG $/MMBtu = Slope × Brent + Adder · typical Asian contracts: slope 10-13% · adder $0-2</div>
+      </div>
+
+      <div class="market-card">
+        <div class="market-head">
+          <div class="market-name">Revenue Calculator · Volume × Price</div>
+        </div>
+        <div class="market-value" id="rev-display">–</div>
+        <div class="market-sub">
+          <span id="rev-formula">enter volume + price</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px">
+          <div>
+            <label style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.08em;text-transform:uppercase">Volume</label>
+            <div style="display:flex;gap:6px;margin-top:4px">
+              <input type="text" inputmode="decimal" id="rev-vol-input" placeholder="100" autocomplete="off" style="flex:1;padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:14px;color:var(--text)">
+              <select id="rev-vol-unit" style="padding:10px 26px 10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:12.5px;color:var(--text);-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 fill=%22%238B93A3%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7 10l5 5 5-5H7z%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 8px center;min-width:110px">
+                <option value="MMbbl">MMbbl</option>
+                <option value="Mbbl">Mbbl</option>
+                <option value="bbl">bbl</option>
+                <option value="Mt LNG">Mt LNG</option>
+                <option value="kt LNG">kt LNG</option>
+                <option value="tonne LNG">tonne LNG</option>
+                <option value="MMBOE">MMBOE</option>
+                <option value="MBOE">MBOE</option>
+                <option value="BOE">BOE</option>
+                <option value="MMBtu">MMBtu</option>
+                <option value="TBtu">TBtu</option>
+                <option value="GJ">GJ</option>
+                <option value="MMSCF">MMSCF</option>
+                <option value="BCF">BCF</option>
+                <option value="BCM">BCM</option>
+                <option value="MSm³">MSm³</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.08em;text-transform:uppercase">Price</label>
+            <div style="display:flex;gap:6px;margin-top:4px">
+              <input type="text" inputmode="decimal" id="rev-price-input" placeholder="82" autocomplete="off" style="flex:1;padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:14px;color:var(--text)">
+              <select id="rev-price-unit" style="padding:10px 26px 10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:12.5px;color:var(--text);-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 fill=%22%238B93A3%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M7 10l5 5 5-5H7z%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 8px center;min-width:110px">
+                <option value="$/bbl">$/bbl</option>
+                <option value="$/tonne LNG">$/tonne LNG</option>
+                <option value="$/MMBtu">$/MMBtu</option>
+                <option value="$/BOE">$/BOE</option>
+                <option value="$/GJ">$/GJ</option>
+                <option value="$/MWh">$/MWh</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn ghost" id="rev-use-brent" style="flex:1">Use Brent</button>
+          <button class="btn ghost" id="rev-use-lng" style="flex:1">Use LNG indexed</button>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-top:4px">Energy base: BOE at 5.8 MMBtu/bbl · LNG at 52.019 MMBtu/tonne · gas at 1,000 BTU/SCF</div>
+      </div>
+
+      <div>
+        <div class="section-title">FX Rates · vs USD</div>
+        <div class="fx-grid" style="margin-top:10px" id="fx-grid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <span class="freshness" id="fx-freshness">–</span>
+          <button class="btn ghost" id="fx-refresh">Refresh</button>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-top:8px">ECB reference rates · cached offline</div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════ GLOSSARY ═══════════════════════════ -->
+    <section class="panel" id="panel-glossary">
+
+      <div>
+        <div class="section-title">Units</div>
+        <div class="gloss-group" style="margin-top:10px">
+          <div class="gloss-item"><span class="gloss-acr">SCF</span><span class="gloss-def">Standard Cubic Foot (60°F, 14.696 psia)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">Sm³</span><span class="gloss-def">Standard Cubic Meter (15°C, 1.01325 bar)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">MMBtu</span><span class="gloss-def">Million British Thermal Units (gas sales unit)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">LHV / HHV</span><span class="gloss-def">Lower / Higher Heating Value</span></div>
+          <div class="gloss-item"><span class="gloss-acr">BOE</span><span class="gloss-def">Barrel of Oil Equivalent (~5.8 MMBtu)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">MBOEPD</span><span class="gloss-def">Thousand BOE per day</span></div>
+          <div class="gloss-item"><span class="gloss-acr">MTPA</span><span class="gloss-def">Million Tonnes Per Annum (LNG output)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">MMSCFD</span><span class="gloss-def">Million Standard Cubic Feet per Day</span></div>
+          <div class="gloss-item"><span class="gloss-acr">BCFD</span><span class="gloss-def">Billion Cubic Feet per Day (= 1,000 MMSCFD)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">BCM</span><span class="gloss-def">Billion Cubic Meters</span></div>
+          <div class="gloss-item"><span class="gloss-acr">TOE</span><span class="gloss-def">Tonne Oil Equivalent (~39.7 MMBtu / 41.87 GJ)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">API (°)</span><span class="gloss-def">Density scale · SG = 141.5 / (API + 131.5)</span></div>
+          <div class="gloss-item"><span class="gloss-acr">SG</span><span class="gloss-def">Specific Gravity (relative density vs water)</span></div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="app-footer">
+    <strong>OIL &amp; LNG UNITS · v2.5 · OFFLINE</strong>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ──────────────────────────────────────────────────────────────────
+// Safe storage (gracefully fails in sandboxed contexts)
+// ──────────────────────────────────────────────────────────────────
+const Store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, val) { try { localStorage.setItem(key, val); } catch {} },
+};
+
+// ──────────────────────────────────────────────────────────────────
+// Conversion categories — industry-standard factors
+// ──────────────────────────────────────────────────────────────────
+const CATS = {
+  gas: {
+    name: 'Gas Volume',
+    base: 'Sm³',
+    units: {
+      'SCF':           0.02832,
+      'Sm³':           1,
+      'MSCF (×10³)':   28.32,
+      'MSm³ (×10³)':   1_000,
+      'MMSCF (×10⁶)':  28_317,
+      'MMSm³ (×10⁶)':  1_000_000,
+      'BCF (×10⁹)':    2.8317e7,
+      'BCM (×10⁹)':    1e9,
+      'TCF (×10¹²)':   2.8317e10,
+      'TCM (×10¹²)':   1e12,
+    },
+    note: 'Ref: 1 Sm³ ≈ 35.315 SCF (ISO Sm³ at 15°C/1.01325 bar, SCF at 60°F/14.696 psia).',
+  },
+  lngmass: {
+    name: 'LNG (mass / energy / gas equiv.)',
+    base: 'tonne LNG',
+    units: {
+      'tonne LNG':        1,
+      'kt LNG':           1_000,
+      'Mt LNG':           1_000_000,
+      'MMBtu (LHV)':      1 / 52.019,
+      'GJ (LHV)':         1 / (52.019 * 1.05506),
+      'Sm³ gas':          1 / 1379,
+      'kSm³ gas':         1 / 1.379,
+      'MMSCF gas':        1 / 0.04870,
+      'BOE (5.8 MMBtu)':  1 / (52.019 / 5.8),
+      'BOE (6.0 MMBtu)':  1 / (52.019 / 6.0),
+      'm³ LNG (liq.)':    1 / 0.450,
+    },
+    note: '1 t LNG = 52.019 MMBtu LHV · ≈ 1,379 Sm³ NG · ≈ 8.97 BOE (at 5.8 MMBtu/BOE).',
+  },
+  lngflow: {
+    name: 'LNG flow rate',
+    base: 'MTPA LNG',
+    units: {
+      'MTPA LNG':              1,
+      'kt LNG/day':            1 / (1000 / 365),
+      't LNG/day':             1 / (1_000_000 / 365),
+      'MMSCFD (energy eq.)':   1 / 133,
+      'BCFD':                  1 / 0.133,
+      'BCM/year':              1 / 1.38,
+      'MBOEPD':                1 / 24.6,
+    },
+    note: '1 MTPA LNG ≈ 133 MMSCFD gas energy equivalent (industry rule of thumb) · ≈ 24.6 MBOEPD.',
+  },
+  oil: {
+    name: 'Oil / Condensate volume',
+    base: 'bbl',
+    units: {
+      'bbl':                          1,
+      'Mbbl (×10³)':                  1_000,
+      'MMbbl (×10⁶)':                 1_000_000,
+      'm³':                           6.29287,
+      'Liter':                        6.29287 / 1000,
+      'US gallon':                    1/42,
+      'tonne (API 33° avg crude)':    7.33,
+      'tonne (API 40° light crude)':  7.46,
+      'tonne (API 45°)':              7.71,
+      'tonne (API 48° condensate)':    7.96,
+      'tonne (API 50° condensate)':   8.10,
+      'tonne (API 55° lt. cond.)':    8.30,
+      'tonne (API 60° NGL)':          8.50,
+    },
+    note: 'API → SG: SG = 141.5 / (API + 131.5) · bbl/tonne = 6.293 / SG. Light condensate ≈ API 48° / SG 0.79.',
+  },
+  energy: {
+    name: 'Energy',
+    base: 'MMBtu',
+    units: {
+      'MMBtu':       1,
+      'Btu':         1e-6,
+      'MWh':         1 / 3.412,
+      'kWh':         1 / 3412,
+      'GJ':          1 / 1.05506,
+      'MJ':          1 / 1055.06,
+      'TJ':          1000 / 1.05506,
+      'BOE (5.8 MMBtu)':  1 / 5.8,
+      'BOE (6.0 MMBtu)':  1 / 6.0,
+      'TOE':         1 / 39.68,
+    },
+    note: '1 MMBtu = 1.05506 GJ = 0.293 MWh. 1 BOE ≡ 5.8 MMBtu ≡ 6,000 SCF (planning equivalence).',
+  },
+  pressure: {
+    name: 'Pressure',
+    base: 'bar',
+    units: {
+      'bar':     1,
+      'psi':     1 / 14.5038,
+      'kPa':     1 / 100,
+      'MPa':     10,
+      'atm':     1.01325,
+      'Pa':      1 / 100000,
+      'kg/cm²':  0.9807,
+      'mmHg':    0.001333,
+    },
+    note: '1 bar = 14.504 psi = 100 kPa. 1 MPa = 10 bar = 145 psi.',
+  },
+  temp: {
+    name: 'Temperature',
+    base: '°C',
+    units: {
+      '°C': 'TEMP_C',
+      '°F': 'TEMP_F',
+      'K':  'TEMP_K',
+    },
+    note: 'LNG storage ≈ -162°C = -259.6°F = 111.15 K.',
+  },
+  fx: {
+    name: 'Currency (FX)',
+    base: 'USD',
+    units: {
+      'USD': 1,
+      'EUR': null,
+      'AUD': null,
+      'NZD': null,
+      'GBP': null,
+      'JPY': null,
+      'CNY': null,
+    },
+    note: 'ECB reference rates · cached offline · refresh in Market tab.',
+  },
+};
+
+// Shortcuts — generic conversions, no project-specific numbers pre-filled
+const SHORTCUTS = [
+  { label: 'MTPA → MMSCFD',      cat: 'lngflow', from: 'MTPA LNG',                   to: 'MMSCFD (energy eq.)',      val: 1 },
+  { label: 'tonne LNG → MMBtu',  cat: 'lngmass', from: 'tonne LNG',                   to: 'MMBtu (LHV)',              val: 1 },
+  { label: 'tonne LNG → BOE',    cat: 'lngmass', from: 'tonne LNG',                   to: 'BOE (5.8 MMBtu)',          val: 1 },
+  { label: 'bbl → m³',           cat: 'oil',     from: 'bbl',                         to: 'm³',                        val: 1000 },
+  { label: 'tonne → bbl (API 48°)', cat: 'oil',  from: 'tonne (API 48° condensate)',  to: 'bbl',                       val: 1 },
+  { label: 'BCM → BCF',          cat: 'gas',     from: 'BCM (×10⁹)',                  to: 'BCF (×10⁹)',                val: 1 },
+  { label: '°C → °F',            cat: 'temp',    from: '°C',                          to: '°F',                        val: -162 },
+  { label: 'MMBtu → GJ',         cat: 'energy',  from: 'MMBtu',                       to: 'GJ',                        val: 1 },
+  { label: 'bar → psi',          cat: 'pressure',from: 'bar',                         to: 'psi',                       val: 1 },
+];
+
+// ──────────────────────────────────────────────────────────────────
+// Temperature
+// ──────────────────────────────────────────────────────────────────
+function tempToC(v, unit) {
+  v = parseFloat(v);
+  if (isNaN(v)) return NaN;
+  if (unit === '°C') return v;
+  if (unit === '°F') return (v - 32) * 5 / 9;
+  if (unit === 'K')  return v - 273.15;
+  return NaN;
+}
+function tempFromC(c, unit) {
+  if (unit === '°C') return c;
+  if (unit === '°F') return c * 9 / 5 + 32;
+  if (unit === 'K')  return c + 273.15;
+  return NaN;
+}
+
+function convert(catKey, fromUnit, toUnit, value) {
+  const cat = CATS[catKey];
+  if (!cat) return NaN;
+  const v = parseFloat(value);
+  if (isNaN(v)) return NaN;
+  if (catKey === 'temp') {
+    const c = tempToC(v, fromUnit);
+    return tempFromC(c, toUnit);
+  }
+  const fFrom = cat.units[fromUnit];
+  const fTo = cat.units[toUnit];
+  if (fFrom == null || fTo == null) return NaN;
+  return (v * fFrom) / fTo;
+}
+
+function fmt(n) {
+  if (isNaN(n) || !isFinite(n)) return '–';
+  const abs = Math.abs(n);
+  if (abs === 0) return '0';
+  if (abs < 0.0001 || abs >= 1e9) {
+    return n.toExponential(4).replace('e+', 'e').replace('e-0', 'e-');
+  }
+  if (abs < 0.01) return n.toFixed(6).replace(/\.?0+$/, '');
+  if (abs < 1)    return n.toFixed(5).replace(/\.?0+$/, '');
+  if (abs < 100)  return n.toFixed(4).replace(/\.?0+$/, '');
+  if (abs < 10000) return n.toFixed(2).replace(/\.?0+$/, '');
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// ──────────────────────────────────────────────────────────────────
+// UI
+// ──────────────────────────────────────────────────────────────────
+const els = {
+  category: document.getElementById('category'),
+  from: document.getElementById('from-unit'),
+  to: document.getElementById('to-unit'),
+  input: document.getElementById('in-value'),
+  output: document.getElementById('out-value'),
+  note: document.getElementById('factor-note'),
+  search: document.getElementById('search-input'),
+  shortcuts: document.getElementById('shortcuts'),
+  headerDate: document.getElementById('header-date'),
+  brentInput: document.getElementById('brent-input'),
+  brentDisplay: document.getElementById('brent-display'),
+  brentUpdated: document.getElementById('brent-updated'),
+  brentFreshness: document.getElementById('brent-freshness'),
+  brentSave: document.getElementById('brent-save'),
+  fxGrid: document.getElementById('fx-grid'),
+  fxFreshness: document.getElementById('fx-freshness'),
+  fxRefresh: document.getElementById('fx-refresh'),
+};
+
+Object.entries(CATS).forEach(([key, cat]) => {
+  const opt = document.createElement('option');
+  opt.value = key;
+  opt.textContent = cat.name;
+  els.category.appendChild(opt);
+});
+
+function fillUnits(catKey, preserveSelection = false) {
+  const cat = CATS[catKey];
+  const prevFrom = els.from.value;
+  const prevTo = els.to.value;
+  els.from.innerHTML = '';
+  els.to.innerHTML = '';
+  Object.keys(cat.units).forEach(u => {
+    const o1 = document.createElement('option');
+    o1.value = u; o1.textContent = u;
+    els.from.appendChild(o1);
+    const o2 = document.createElement('option');
+    o2.value = u; o2.textContent = u;
+    els.to.appendChild(o2);
+  });
+  const unitKeys = Object.keys(cat.units);
+  if (preserveSelection && unitKeys.includes(prevFrom)) { els.from.value = prevFrom; }
+  else { els.from.value = unitKeys[0]; }
+  if (preserveSelection && unitKeys.includes(prevTo)) { els.to.value = prevTo; }
+  else { els.to.value = unitKeys[1] || unitKeys[0]; }
+  els.note.textContent = cat.note;
+}
+
+function doConvert() {
+  const result = convert(els.category.value, els.from.value, els.to.value, els.input.value);
+  els.output.textContent = fmt(result);
+}
+
+els.category.addEventListener('change', () => { fillUnits(els.category.value); doConvert(); });
+els.from.addEventListener('change', doConvert);
+els.to.addEventListener('change', doConvert);
+els.input.addEventListener('input', (e) => {
+  let v = e.target.value.replace(',', '.');
+  e.target.value = v;
+  doConvert();
+});
+
+SHORTCUTS.forEach(s => {
+  const chip = document.createElement('button');
+  chip.className = 'chip';
+  chip.innerHTML = `${s.label.split('→')[0].trim()} <span class="arrow">→</span> ${s.label.split('→')[1].trim()}`;
+  chip.addEventListener('click', () => {
+    els.category.value = s.cat;
+    fillUnits(s.cat);
+    els.from.value = s.from;
+    els.to.value = s.to;
+    els.input.value = s.val;
+    doConvert();
+    els.input.focus();
+    els.input.select();
+  });
+  els.shortcuts.appendChild(chip);
+});
+
+els.search.addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  const chips = els.shortcuts.querySelectorAll('.chip');
+  chips.forEach(c => {
+    const match = !q || c.textContent.toLowerCase().includes(q);
+    c.style.display = match ? '' : 'none';
+  });
+  if (q && q.length > 1) {
+    for (const [catKey, cat] of Object.entries(CATS)) {
+      for (const u of Object.keys(cat.units)) {
+        if (u.toLowerCase().includes(q)) {
+          els.category.value = catKey;
+          fillUnits(catKey);
+          els.from.value = u;
+          doConvert();
+          return;
+        }
+      }
+    }
+  }
+});
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+  });
+});
+
+// Init
+fillUnits('lngflow');
+els.from.value = 'MTPA LNG';
+els.to.value = 'MMSCFD (energy eq.)';
+els.input.value = '1';
+els.category.value = 'lngflow';
+doConvert();
+
+els.headerDate.textContent = new Date().toISOString().slice(0,10);
+
+// ──────────────────────────────────────────────────────────────────
+// Brent (manual)
+// ──────────────────────────────────────────────────────────────────
+function renderBrent() {
+  const val = Store.get('brent_value');
+  const ts = Store.get('brent_ts');
+  if (val) {
+    els.brentDisplay.textContent = '$' + parseFloat(val).toFixed(2);
+    if (ts) {
+      const d = new Date(parseInt(ts));
+      const days = Math.floor((Date.now() - d.getTime()) / (1000*60*60*24));
+      els.brentUpdated.textContent = `Set ${d.toISOString().slice(0,10)} · ${days}d ago`;
+      els.brentFreshness.textContent = days <= 2 ? 'fresh' : days <= 7 ? 'ok' : 'stale';
+      els.brentFreshness.className = 'freshness ' + (days <= 2 ? 'fresh' : days <= 7 ? 'unknown' : 'stale');
+    }
+  } else {
+    els.brentDisplay.textContent = '–';
+    els.brentUpdated.textContent = 'Not set — enter value below';
+    els.brentFreshness.textContent = 'manual';
+    els.brentFreshness.className = 'freshness unknown';
+  }
+}
+els.brentSave.addEventListener('click', () => {
+  const v = parseFloat(els.brentInput.value.replace(',', '.'));
+  if (isNaN(v) || v <= 0) return;
+  Store.set('brent_value', v.toString());
+  Store.set('brent_ts', Date.now().toString());
+  els.brentInput.value = '';
+  renderBrent();
+  renderLngIdx();
+});
+els.brentInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') els.brentSave.click();
+});
+renderBrent();
+
+// ──────────────────────────────────────────────────────────────────
+// LNG · Brent-indexed price (slope × Brent + adder)
+// ──────────────────────────────────────────────────────────────────
+const lngSlopeInput = document.getElementById('lng-slope');
+const lngAdderInput = document.getElementById('lng-adder');
+const lngIdxDisplay = document.getElementById('lng-idx-display');
+const lngIdxFormula = document.getElementById('lng-idx-formula');
+const lngIdxEquiv = document.getElementById('lng-idx-equiv');
+
+function renderLngIdx() {
+  const slope = parseFloat((Store.get('lng_slope') || lngSlopeInput.value || '12').replace(',', '.'));
+  const adder = parseFloat((Store.get('lng_adder') || lngAdderInput.value || '0.50').replace(',', '.'));
+  const brent = parseFloat(Store.get('brent_value') || '0');
+
+  // Fill defaults in inputs if empty
+  if (!lngSlopeInput.value && !isNaN(slope)) lngSlopeInput.value = slope;
+  if (!lngAdderInput.value && !isNaN(adder)) lngAdderInput.value = adder;
+
+  if (isNaN(slope) || isNaN(adder) || !brent) {
+    lngIdxDisplay.textContent = '–';
+    lngIdxFormula.textContent = brent ? 'set slope + adder' : 'set Brent first';
+    lngIdxEquiv.textContent = '';
+    return;
+  }
+  const lngPrice = (slope / 100) * brent + adder;
+  lngIdxDisplay.textContent = '$' + lngPrice.toFixed(2) + ' /MMBtu';
+  lngIdxFormula.textContent = `${slope}% × $${brent.toFixed(2)} + $${adder.toFixed(2)}`;
+
+  // Compute equivalents using same factors as Pricing category
+  const perTonneLng = lngPrice * 52.019;
+  const perBoe = lngPrice * 5.8;
+  const perGj = lngPrice / 1.05506;
+  lngIdxEquiv.innerHTML =
+    `≈ <span style="color:var(--text)">$${perTonneLng.toFixed(0)}</span>/tonne LNG · ` +
+    `<span style="color:var(--text)">$${perBoe.toFixed(2)}</span>/BOE · ` +
+    `<span style="color:var(--text)">$${perGj.toFixed(2)}</span>/GJ`;
+}
+
+function saveLngParams() {
+  const s = parseFloat(lngSlopeInput.value.replace(',', '.'));
+  const a = parseFloat(lngAdderInput.value.replace(',', '.'));
+  if (!isNaN(s)) Store.set('lng_slope', s.toString());
+  if (!isNaN(a)) Store.set('lng_adder', a.toString());
+  renderLngIdx();
+}
+lngSlopeInput.addEventListener('input', saveLngParams);
+lngAdderInput.addEventListener('input', saveLngParams);
+
+// Load persisted slope/adder into inputs on boot
+(function bootLngIdx() {
+  const s = Store.get('lng_slope');
+  const a = Store.get('lng_adder');
+  if (s) lngSlopeInput.value = s;
+  if (a) lngAdderInput.value = a;
+  renderLngIdx();
+})();
+
+// ──────────────────────────────────────────────────────────────────
+// Revenue Calculator · Volume × Price = $
+// Everything converts to (MMBtu for volume) × ($/MMBtu for price)
+// ──────────────────────────────────────────────────────────────────
+// Volume unit → MMBtu
+const VOL_TO_MMBTU = {
+  'bbl':        5.8,
+  'Mbbl':       5.8 * 1e3,
+  'MMbbl':      5.8 * 1e6,
+  'tonne LNG':  52.019,
+  'kt LNG':     52.019 * 1e3,
+  'Mt LNG':     52.019 * 1e6,
+  'BOE':        5.8,
+  'MBOE':       5.8 * 1e3,
+  'MMBOE':      5.8 * 1e6,
+  'MMBtu':      1,
+  'TBtu':       1e6,
+  'GJ':         1/1.05506,
+  'MMSCF':      1.0,                   // @ 1000 BTU/SCF → 1 MMSCF = 1 MMBtu × 1000 / 1000 = 1,000 kBtu = 1 MMBtu... wait
+  // correction: 1 MMSCF = 10^6 SCF × 1000 BTU/SCF = 10^9 BTU = 1000 MMBtu
+  // so fix below
+};
+// fix the MMSCF / BCF / BCM / MSm³ factors correctly
+VOL_TO_MMBTU['MMSCF'] = 1000;                // 1 MMSCF = 1 BCF/1000; 10^6 SCF × 10^3 BTU/SCF = 10^9 BTU = 1,000 MMBtu
+VOL_TO_MMBTU['BCF']   = 1e6;                 // 10^9 SCF × 1,000 BTU/SCF = 10^12 BTU = 10^6 MMBtu
+VOL_TO_MMBTU['BCM']   = 1e9 * 0.03532;       // 1 BCM = 10^9 Sm³; 1 Sm³ = 0.03532 MMBtu → 10^9 × 0.03532 = 3.53e7 MMBtu
+VOL_TO_MMBTU['MSm³']  = 1e3 * 0.03532;       // 1 MSm³ = 10^3 Sm³ × 0.03532 = 35.32 MMBtu
+
+// Price unit → $/MMBtu
+const PRICE_TO_PER_MMBTU = {
+  '$/bbl':       1/5.8,
+  '$/tonne LNG': 1/52.019,
+  '$/MMBtu':     1,
+  '$/BOE':       1/5.8,
+  '$/GJ':        1.05506,
+  '$/MWh':       1/3.412,
+};
+
+const revEls = {
+  volInput: document.getElementById('rev-vol-input'),
+  volUnit: document.getElementById('rev-vol-unit'),
+  priceInput: document.getElementById('rev-price-input'),
+  priceUnit: document.getElementById('rev-price-unit'),
+  display: document.getElementById('rev-display'),
+  formula: document.getElementById('rev-formula'),
+  useBrent: document.getElementById('rev-use-brent'),
+  useLng: document.getElementById('rev-use-lng'),
+};
+
+function fmtMoney(r) {
+  if (isNaN(r) || !isFinite(r)) return '–';
+  const abs = Math.abs(r);
+  if (abs >= 1e9) return '$' + (r/1e9).toFixed(2) + ' B';
+  if (abs >= 1e6) return '$' + (r/1e6).toFixed(1) + ' M';
+  if (abs >= 1e3) return '$' + (r/1e3).toFixed(1) + ' k';
+  return '$' + r.toFixed(2);
+}
+
+function renderRevenue() {
+  const vol = parseFloat((revEls.volInput.value || '').replace(',', '.'));
+  const price = parseFloat((revEls.priceInput.value || '').replace(',', '.'));
+  const vUnit = revEls.volUnit.value;
+  const pUnit = revEls.priceUnit.value;
+
+  if (isNaN(vol) || isNaN(price)) {
+    revEls.display.textContent = '–';
+    revEls.formula.textContent = 'enter volume + price';
+    return;
+  }
+  const volMMBtu = vol * (VOL_TO_MMBTU[vUnit] || 0);
+  const pricePerMMBtu = price * (PRICE_TO_PER_MMBTU[pUnit] || 0);
+  const revenue = volMMBtu * pricePerMMBtu;
+
+  revEls.display.textContent = fmtMoney(revenue);
+  revEls.formula.textContent = `${vol} ${vUnit} × ${price} ${pUnit}`;
+
+  // Persist inputs
+  Store.set('rev_vol', vol.toString());
+  Store.set('rev_vol_unit', vUnit);
+  Store.set('rev_price', price.toString());
+  Store.set('rev_price_unit', pUnit);
+}
+
+[revEls.volInput, revEls.priceInput].forEach(el => {
+  el.addEventListener('input', renderRevenue);
+  el.addEventListener('change', renderRevenue);
+  el.addEventListener('blur', renderRevenue);
+  el.addEventListener('paste', () => setTimeout(renderRevenue, 10));
+});
+[revEls.volUnit, revEls.priceUnit].forEach(el => el.addEventListener('change', renderRevenue));
+
+revEls.useBrent.addEventListener('click', () => {
+  const b = Store.get('brent_value');
+  if (!b) {
+    revEls.display.textContent = '–';
+    revEls.formula.textContent = '⚠ set Brent value in card above first';
+    return;
+  }
+  revEls.priceInput.value = parseFloat(b).toFixed(2);
+  revEls.priceUnit.value = '$/bbl';
+  renderRevenue();
+});
+
+revEls.useLng.addEventListener('click', () => {
+  const slope = parseFloat(Store.get('lng_slope') || lngSlopeInput.value || '12');
+  const adder = parseFloat(Store.get('lng_adder') || lngAdderInput.value || '0.50');
+  const brent = parseFloat(Store.get('brent_value') || '0');
+  if (!brent) {
+    revEls.display.textContent = '–';
+    revEls.formula.textContent = '⚠ set Brent value in card above first';
+    return;
+  }
+  const lngPrice = (slope / 100) * brent + adder;
+  revEls.priceInput.value = lngPrice.toFixed(2);
+  revEls.priceUnit.value = '$/MMBtu';
+  renderRevenue();
+});
+
+// Boot: restore last-used values or show a working demo example
+(function bootRevenue() {
+  const v = Store.get('rev_vol');
+  const vu = Store.get('rev_vol_unit');
+  const p = Store.get('rev_price');
+  const pu = Store.get('rev_price_unit');
+  // If nothing stored, pre-fill with a working demo so user sees it works
+  revEls.volInput.value = v || '100';
+  if (vu && [...revEls.volUnit.options].some(o => o.value === vu)) revEls.volUnit.value = vu;
+  else revEls.volUnit.value = 'MMbbl';
+  revEls.priceInput.value = p || '82';
+  if (pu && [...revEls.priceUnit.options].some(o => o.value === pu)) revEls.priceUnit.value = pu;
+  else revEls.priceUnit.value = '$/bbl';
+  renderRevenue();
+})();
+
+// ──────────────────────────────────────────────────────────────────
+// FX (Frankfurter)
+// ──────────────────────────────────────────────────────────────────
+const FX_CURRENCIES = ['EUR', 'AUD', 'NZD', 'GBP', 'JPY', 'CNY'];
+
+function applyFxToCategory(rates) {
+  const fxCat = CATS.fx;
+  fxCat.units['USD'] = 1;
+  for (const c of Object.keys(rates)) {
+    if (rates[c] && rates[c] > 0) fxCat.units[c] = 1 / rates[c];
+  }
+  if (els.category.value === 'fx') {
+    fillUnits('fx', true);
+    doConvert();
+  }
+}
+
+function renderFxGrid(rates, ts) {
+  els.fxGrid.innerHTML = '';
+  FX_CURRENCIES.forEach(c => {
+    if (!rates[c]) return;
+    const card = document.createElement('div');
+    card.className = 'market-card';
+    card.innerHTML = `
+      <div class="market-head"><div class="market-name">USD → ${c}</div></div>
+      <div class="market-value" style="font-size:22px">${rates[c].toFixed(c === 'JPY' ? 2 : 4)}</div>
+      <div class="market-sub"><span>1 ${c} = ${(1/rates[c]).toFixed(c === 'JPY' ? 6 : 4)} USD</span></div>
+    `;
+    els.fxGrid.appendChild(card);
+  });
+  if (ts) {
+    const d = new Date(parseInt(ts));
+    const days = Math.floor((Date.now() - d.getTime()) / (1000*60*60*24));
+    els.fxFreshness.textContent = days === 0 ? `updated today` : `${days}d old`;
+    els.fxFreshness.className = 'freshness ' + (days <= 2 ? 'fresh' : days <= 7 ? 'unknown' : 'stale');
+  }
+}
+
+async function fetchFx() {
+  els.fxFreshness.textContent = 'fetching…';
+  els.fxFreshness.className = 'freshness unknown';
+  try {
+    const url = 'https://api.frankfurter.app/latest?from=USD&to=' + FX_CURRENCIES.join(',');
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const rates = data.rates || {};
+    Store.set('fx_rates', JSON.stringify(rates));
+    Store.set('fx_ts', Date.now().toString());
+    applyFxToCategory(rates);
+    renderFxGrid(rates, Date.now().toString());
+  } catch (err) {
+    const cached = Store.get('fx_rates');
+    const ts = Store.get('fx_ts');
+    if (cached) {
+      const rates = JSON.parse(cached);
+      applyFxToCategory(rates);
+      renderFxGrid(rates, ts);
+      els.fxFreshness.textContent = 'offline (cached)';
+      els.fxFreshness.className = 'freshness stale';
+    } else {
+      els.fxGrid.innerHTML = '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-dim);font-size:13px">No FX data. Connect once to cache.</div>';
+      els.fxFreshness.textContent = 'offline · no cache';
+      els.fxFreshness.className = 'freshness stale';
+    }
+  }
+}
+els.fxRefresh.addEventListener('click', fetchFx);
+
+(function bootFx() {
+  const cached = Store.get('fx_rates');
+  const ts = Store.get('fx_ts');
+  if (cached) {
+    const rates = JSON.parse(cached);
+    applyFxToCategory(rates);
+    renderFxGrid(rates, ts);
+  }
+  fetchFx();
+})();
+
+</script>
+</body>
+</html>
